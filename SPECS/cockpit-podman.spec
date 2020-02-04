@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version:        4
+Version:        11
 Release: 1%{?dist}
 Name:           cockpit-podman
 Summary:        Cockpit component for Podman containers
@@ -7,20 +7,18 @@ License:        LGPLv2+
 URL:            https://github.com/cockpit-project/cockpit-podman
 
 Source0:        https://github.com/cockpit-project/cockpit-podman/releases/download/%{version}/cockpit-podman-%{version}.tar.gz
-Patch0001:      0001-Fix-AppStream-ID.patch
-
 BuildArch:      noarch
 BuildRequires:  libappstream-glib
 
 Requires:       cockpit-bridge >= 138
 Requires:       cockpit-shell >= 138
-Requires:       podman >= 1.2.0
+Requires:       podman >= 1.3.0
 
 %description
 The Cockpit user interface for Podman containers.
 
 %prep
-%autosetup -S patch -n cockpit-podman
+%setup -q -n cockpit-podman
 
 %build
 # Nothing to build
@@ -34,6 +32,21 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Wed Dec 11 2019 Jindrich Novy <jnovy@redhat.com> - 11-1
+- Fix Alert notification in Image Search Modal
+- Allow more than a single Error Notification for Container action errors
+- Various Alert cleanups
+- Translation updates
+- Related: RHELPLAN-25138
+
+* Wed Nov 13 2019 Matej Marusak <mmarusak@redhat.com> - 10-1
+- Support for user containers
+- Show list of containers that use given image
+- Show placeholder while loading containers and images
+- Fix setting memory limit - bug 1732713
+- Add container Terminal - bug 1703245
+- Related: RHELPLAN-25138
+
 * Wed Jun 26 2019 Martin Pitt <mpitt@redhat.com> - 4-1
 - Fix regression in container commit
 - Fix AppStream ID rhbz#1734809
