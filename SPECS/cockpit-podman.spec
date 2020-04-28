@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version:        11
+Version:        12
 Release: 1%{?dist}
 Name:           cockpit-podman
 Summary:        Cockpit component for Podman containers
@@ -32,20 +32,22 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
-* Wed Dec 11 2019 Jindrich Novy <jnovy@redhat.com> - 11-1
+* Thu Jan 09 2020 Matej Marusak <mmarusak@redhat.com> - 12-1
+- Configure CPU share for system containers
+- Translation updates
+
+* Thu Nov 28 2019 Matej Marusak <mmarusak@redhat.com> - 11-1
 - Fix Alert notification in Image Search Modal
 - Allow more than a single Error Notification for Container action errors
 - Various Alert cleanups
 - Translation updates
-- Related: RHELPLAN-25138
 
 * Wed Nov 13 2019 Matej Marusak <mmarusak@redhat.com> - 10-1
 - Support for user containers
 - Show list of containers that use given image
 - Show placeholder while loading containers and images
-- Fix setting memory limit - bug 1732713
-- Add container Terminal - bug 1703245
-- Related: RHELPLAN-25138
+- Fix setting memory limit rhbz#1732713
+- Add container Terminal rhbz#1703245
 
 * Wed Jun 26 2019 Martin Pitt <mpitt@redhat.com> - 4-1
 - Fix regression in container commit
