@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version:        17
+Version:        18
 Release:        1%{?dist}
 Name:           cockpit-podman
 Summary:        Cockpit component for Podman containers
@@ -32,6 +32,10 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Mon Jun 15 2020 Jindrich Novy <jnovy@redhat.com> - 18-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/v18
+- Related: #1821193
+
 * Fri May 15 2020 Jindrich Novy <jnovy@redhat.com> - 17-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/17
 - Related: #1821193
