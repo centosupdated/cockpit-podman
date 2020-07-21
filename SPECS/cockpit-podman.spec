@@ -1,6 +1,6 @@
 # This spec file has been automatically updated
-Version:        12
-Release: 1%{?dist}
+Version:        17
+Release:        1%{?dist}
 Name:           cockpit-podman
 Summary:        Cockpit component for Podman containers
 License:        LGPLv2+
@@ -32,6 +32,18 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Fri May 15 2020 Jindrich Novy <jnovy@redhat.com> - 17-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/17
+- Related: RHELPLAN-39206
+
+* Wed Apr 29 2020 Jindrich Novy <jnovy@redhat.com> - 16-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/v16
+- Related: RHELPLAN-39206
+
+* Mon Apr 20 2020 Jindrich Novy <jnovy@redhat.com> - 15-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/15
+- Related: RHELPLAN-39206
+
 * Thu Jan 09 2020 Matej Marusak <mmarusak@redhat.com> - 12-1
 - Configure CPU share for system containers
 - Translation updates
