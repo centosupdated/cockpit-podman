@@ -1,6 +1,6 @@
 # This spec file has been automatically updated
-Version:        17
-Release:        1%{?dist}
+Version:        18.1
+Release:        2%{?dist}
 Name:           cockpit-podman
 Summary:        Cockpit component for Podman containers
 License:        LGPLv2+
@@ -32,17 +32,36 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Sun Jul 26 2020 Jindrich Novy <jnovy@redhat.com> - 18.1-2
+- revert back to 18.1 as this version is aimed at 8.3.0
+- Related: #1821193
+
+* Wed Jul 15 2020 Jindrich Novy <jnovy@redhat.com> - 19-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/19
+- Related: #1821193
+
+* Wed Jul 15 2020 Martin Pitt <mpitt@redhat.com> - 18.1-1
+- Fix AppStream metainfo (rhbz#1854673)
+
+* Mon Jun 15 2020 Jindrich Novy <jnovy@redhat.com> - 18-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/v18
+- Related: #1821193
+
 * Fri May 15 2020 Jindrich Novy <jnovy@redhat.com> - 17-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/17
-- Related: RHELPLAN-39206
+- Related: #1821193
 
-* Wed Apr 29 2020 Jindrich Novy <jnovy@redhat.com> - 16-1
-- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/v16
-- Related: RHELPLAN-39206
+* Tue May 12 2020 Jindrich Novy <jnovy@redhat.com> - 16-1
+- synchronize containter-tools 8.3.0 with 8.2.1
+- Related: #1821193
 
-* Mon Apr 20 2020 Jindrich Novy <jnovy@redhat.com> - 15-1
-- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/15
-- Related: RHELPLAN-39206
+* Mon Apr 20 2020 Matej Marusak <mmarusak@redhat.com> - 15-1
+- Drop obsolete functionality for Fedora Atomic
+- Localize dates and times
+- Make tests non-destructive, to support gating
+- Fix crash on filtering anonymous images
+- Translation updates
+- Show historical logs
 
 * Thu Jan 09 2020 Matej Marusak <mmarusak@redhat.com> - 12-1
 - Configure CPU share for system containers
