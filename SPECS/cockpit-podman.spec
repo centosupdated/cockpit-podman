@@ -1,6 +1,6 @@
 # This spec file has been automatically updated
-Version:        18.1
-Release:        2%{?dist}
+Version:        25
+Release:        3%{?dist}
 Name:           cockpit-podman
 Summary:        Cockpit component for Podman containers
 License:        LGPLv2+
@@ -28,10 +28,25 @@ The Cockpit user interface for Podman containers.
 appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 
 %files
+%doc README.md
+%license LICENSE
 %{_datadir}/cockpit/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Sat Nov 07 2020 Jindrich Novy <jnovy@redhat.com> - 25-3
+- test: Cleanup images before pulling the ones we need - thanks to Matej Marusak
+- Related: #1888571
+
+* Tue Nov 03 2020 Jindrich Novy <jnovy@redhat.com> - 25-2
+- remove hack in tests
+- add LICENSE
+- Related: #1888571
+
+* Thu Oct 22 2020 Jindrich Novy <jnovy@redhat.com> - 25-1
+- synchronize with stream-container-tools-rhel8-rhel-8.4.0
+- Related: #1888571
+
 * Sun Jul 26 2020 Jindrich Novy <jnovy@redhat.com> - 18.1-2
 - revert back to 18.1 as this version is aimed at 8.3.0
 - Related: #1821193
