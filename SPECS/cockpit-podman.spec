@@ -1,6 +1,6 @@
 # This spec file has been automatically updated
-Version:        25
-Release:        3%{?dist}
+Version:        26
+Release:        1%{?dist}
 Name:           cockpit-podman
 Summary:        Cockpit component for Podman containers
 License:        LGPLv2+
@@ -34,6 +34,19 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Thu Dec 10 2020 Jindrich Novy <jnovy@redhat.com> - 26-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/26
+- Related: #1888571
+
+* Tue Dec 08 2020 Jindrich Novy <jnovy@redhat.com> - 25-5
+- remove redundant patch
+- Related: #1888571
+
+* Thu Dec 03 2020 Jindrich Novy <jnovy@redhat.com> - 25-4
+- replace docker.io with quay.io for gating tests due do
+  docker.io new pull rate limit requirements
+- Related: #1888571
+
 * Sat Nov 07 2020 Jindrich Novy <jnovy@redhat.com> - 25-3
 - test: Cleanup images before pulling the ones we need - thanks to Matej Marusak
 - Related: #1888571
