@@ -1,6 +1,6 @@
 # This spec file has been automatically updated
-Version:        26
-Release:        1%{?dist}
+Version: 27.1
+Release:        3%{?dist}
 Name:           cockpit-podman
 Summary:        Cockpit component for Podman containers
 License:        LGPLv2+
@@ -34,6 +34,22 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Mon Jan 11 2021 Jindrich Novy <jnovy@redhat.com> - 27.1-3
+- run much more tests - patch from Matej Marusak
+- Related: #1888571
+
+* Fri Jan 08 2021 Jindrich Novy <jnovy@redhat.com> - 27.1-2
+- gating tests - always set VM password
+- Related: #1888571
+
+* Thu Jan 07 2021 Jindrich Novy <jnovy@redhat.com> - 27.1-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/27.1
+- Related: #1888571
+
+* Thu Jan 07 2021 Jindrich Novy <jnovy@redhat.com> - 27-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/27
+- Related: #1888571
+
 * Thu Dec 10 2020 Jindrich Novy <jnovy@redhat.com> - 26-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/26
 - Related: #1888571
