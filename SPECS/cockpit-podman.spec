@@ -1,6 +1,6 @@
 # This spec file has been automatically updated
 Version: 27.1
-Release:        3%{?dist}
+Release:        2%{?dist}
 Name:           cockpit-podman
 Summary:        Cockpit component for Podman containers
 License:        LGPLv2+
@@ -34,47 +34,38 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
-* Mon Jan 11 2021 Jindrich Novy <jnovy@redhat.com> - 27.1-3
-- run much more tests - patch from Matej Marusak
-- Related: #1888571
-
 * Fri Jan 08 2021 Jindrich Novy <jnovy@redhat.com> - 27.1-2
 - gating tests - always set VM password
-- Related: #1888571
+- Related: #1883490
 
 * Thu Jan 07 2021 Jindrich Novy <jnovy@redhat.com> - 27.1-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/27.1
-- Related: #1888571
+- Related: #1883490
 
 * Thu Jan 07 2021 Jindrich Novy <jnovy@redhat.com> - 27-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/27
-- Related: #1888571
+- Related: #1883490
 
 * Thu Dec 10 2020 Jindrich Novy <jnovy@redhat.com> - 26-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/26
-- Related: #1888571
-
-* Tue Dec 08 2020 Jindrich Novy <jnovy@redhat.com> - 25-5
-- remove redundant patch
-- Related: #1888571
+- Related: #1883490
 
 * Thu Dec 03 2020 Jindrich Novy <jnovy@redhat.com> - 25-4
 - replace docker.io with quay.io for gating tests due do
   docker.io new pull rate limit requirements
-- Related: #1888571
+- Related: #1883490
 
 * Sat Nov 07 2020 Jindrich Novy <jnovy@redhat.com> - 25-3
 - test: Cleanup images before pulling the ones we need - thanks to Matej Marusak
-- Related: #1888571
+- Related: #1883490
 
 * Tue Nov 03 2020 Jindrich Novy <jnovy@redhat.com> - 25-2
 - remove hack in tests
-- add LICENSE
-- Related: #1888571
+- Related: #1883490
 
-* Thu Oct 22 2020 Jindrich Novy <jnovy@redhat.com> - 25-1
-- synchronize with stream-container-tools-rhel8-rhel-8.4.0
-- Related: #1888571
+* Wed Oct 21 2020 Jindrich Novy <jnovy@redhat.com> - 25-1
+- synchronize with stream-container-tools-rhel8
+- Related: #1883490
 
 * Sun Jul 26 2020 Jindrich Novy <jnovy@redhat.com> - 18.1-2
 - revert back to 18.1 as this version is aimed at 8.3.0
