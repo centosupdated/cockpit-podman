@@ -1,12 +1,15 @@
 # This spec file has been automatically updated
 Version: 27.1
-Release:        2%{?dist}
+Release:        4%{?dist}
 Name:           cockpit-podman
 Summary:        Cockpit component for Podman containers
 License:        LGPLv2+
 URL:            https://github.com/cockpit-project/cockpit-podman
 
 Source0:        https://github.com/cockpit-project/cockpit-podman/releases/download/%{version}/cockpit-podman-%{version}.tar.gz
+# related bug: https://bugzilla.redhat.com/show_bug.cgi?id=1914884
+# backported:  https://github.com/cockpit-project/cockpit-podman/pull/653.patch
+Patch0:         cockpit-podman-1914884.patch
 BuildArch:      noarch
 BuildRequires:  libappstream-glib
 
@@ -19,6 +22,9 @@ The Cockpit user interface for Podman containers.
 
 %prep
 %setup -q -n cockpit-podman
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1914884
+%patch0 -p1
 
 %build
 # Nothing to build
@@ -34,6 +40,15 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Mon Jan 18 2021 Jindrich Novy <jnovy@redhat.com> - 27.1-4
+- fix "Fix gating tests of container-tools for 8.4.0"
+- Related: #1883490
+
+* Fri Jan 15 2021 Jindrich Novy <jnovy@redhat.com> - 27.1-3
+- another gating test fix - don't remove all containers but only admin ones
+  thanks to Matej Marusak
+- Related: #1883490
+
 * Fri Jan 08 2021 Jindrich Novy <jnovy@redhat.com> - 27.1-2
 - gating tests - always set VM password
 - Related: #1883490
