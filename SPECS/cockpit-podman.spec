@@ -1,17 +1,19 @@
 # This spec file has been automatically updated
-Version: 27.1
-Release:        3%{?dist}
+Version: 29
+Release:        2%{?dist}
 Name:           cockpit-podman
 Summary:        Cockpit component for Podman containers
 License:        LGPLv2+
 URL:            https://github.com/cockpit-project/cockpit-podman
 
 Source0:        https://github.com/cockpit-project/cockpit-podman/releases/download/%{version}/cockpit-podman-%{version}.tar.gz
+# related bug: https://bugzilla.redhat.com/show_bug.cgi?id=1937863
+# patch:       https://patch-diff.githubusercontent.com/raw/cockpit-project/cockpit-podman/pull/688.patch
+Patch0: cockpit-podman-1937863.patch
 BuildArch:      noarch
 BuildRequires:  libappstream-glib
 
 Requires:       cockpit-bridge >= 138
-Requires:       cockpit-shell >= 138
 Requires:       podman >= 1.3.0
 
 %description
@@ -19,6 +21,9 @@ The Cockpit user interface for Podman containers.
 
 %prep
 %setup -q -n cockpit-podman
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1937863
+%patch0 -p1
 
 %build
 # Nothing to build
@@ -34,47 +39,75 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
-* Mon Jan 11 2021 Jindrich Novy <jnovy@redhat.com> - 27.1-3
-- run much more tests - patch from Matej Marusak
-- Related: #1888571
+* Fri Mar 12 2021 Jindrich Novy <jnovy@redhat.com> - 29-2
+- fix gating test failure for cockpit-podman
+- Related: #1914884
+
+* Mon Feb 22 2021 Jindrich Novy <jnovy@redhat.com> - 29-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/29
+- Related: #1883490
+
+* Fri Feb 12 2021 Jindrich Novy <jnovy@redhat.com> - 28.1-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/28.1
+- Related: #1883490
+
+* Wed Feb 10 2021 Jindrich Novy <jnovy@redhat.com> - 28-4
+- readd cockpit-system
+Related: #1914884
+
+* Mon Feb 08 2021 Jindrich Novy <jnovy@redhat.com> - 28-3
+- fix gating tests for cockpit-podman - thanks for Matej Marusak
+- Related: #1883490
+
+* Sat Feb 06 2021 Jindrich Novy <jnovy@redhat.com> - 28-2
+- remove applied patch and cockpit-shell dependency
+- Related: #1883490
+
+* Sat Feb 06 2021 Jindrich Novy <jnovy@redhat.com> - 28-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/28
+- Related: #1883490
+
+* Mon Jan 18 2021 Jindrich Novy <jnovy@redhat.com> - 27.1-4
+- fix "Fix gating tests of container-tools for 8.4.0"
+- Related: #1883490
+
+* Fri Jan 15 2021 Jindrich Novy <jnovy@redhat.com> - 27.1-3
+- another gating test fix - don't remove all containers but only admin ones
+  thanks to Matej Marusak
+- Related: #1883490
 
 * Fri Jan 08 2021 Jindrich Novy <jnovy@redhat.com> - 27.1-2
 - gating tests - always set VM password
-- Related: #1888571
+- Related: #1883490
 
 * Thu Jan 07 2021 Jindrich Novy <jnovy@redhat.com> - 27.1-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/27.1
-- Related: #1888571
+- Related: #1883490
 
 * Thu Jan 07 2021 Jindrich Novy <jnovy@redhat.com> - 27-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/27
-- Related: #1888571
+- Related: #1883490
 
 * Thu Dec 10 2020 Jindrich Novy <jnovy@redhat.com> - 26-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/26
-- Related: #1888571
-
-* Tue Dec 08 2020 Jindrich Novy <jnovy@redhat.com> - 25-5
-- remove redundant patch
-- Related: #1888571
+- Related: #1883490
 
 * Thu Dec 03 2020 Jindrich Novy <jnovy@redhat.com> - 25-4
 - replace docker.io with quay.io for gating tests due do
   docker.io new pull rate limit requirements
-- Related: #1888571
+- Related: #1883490
 
 * Sat Nov 07 2020 Jindrich Novy <jnovy@redhat.com> - 25-3
 - test: Cleanup images before pulling the ones we need - thanks to Matej Marusak
-- Related: #1888571
+- Related: #1883490
 
 * Tue Nov 03 2020 Jindrich Novy <jnovy@redhat.com> - 25-2
 - remove hack in tests
-- add LICENSE
-- Related: #1888571
+- Related: #1883490
 
-* Thu Oct 22 2020 Jindrich Novy <jnovy@redhat.com> - 25-1
-- synchronize with stream-container-tools-rhel8-rhel-8.4.0
-- Related: #1888571
+* Wed Oct 21 2020 Jindrich Novy <jnovy@redhat.com> - 25-1
+- synchronize with stream-container-tools-rhel8
+- Related: #1883490
 
 * Sun Jul 26 2020 Jindrich Novy <jnovy@redhat.com> - 18.1-2
 - revert back to 18.1 as this version is aimed at 8.3.0
