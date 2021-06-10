@@ -39,6 +39,18 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Tue Jun 08 2021 Jindrich Novy <jnovy@redhat.com> - 29-2
+- bump version to preserve upgrade path from 3.0 stream
+- Related: #1954702
+
+* Thu May 13 2021 Jindrich Novy <jnovy@redhat.com> - 29-1
+- revert to the state of 3.0-8.4.0
+- Related: #1954702
+
+* Thu Apr 29 2021 Jindrich Novy <jnovy@redhat.com> - 30-1
+- fix gating test failure for cockpit-podman
+- Related: #1954702
+
 * Fri Mar 12 2021 Jindrich Novy <jnovy@redhat.com> - 29-2
 - fix gating test failure for cockpit-podman
 - Related: #1914884
