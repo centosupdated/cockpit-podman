@@ -1,12 +1,12 @@
 # This spec file has been automatically updated
-Version: 33
+Version: 35
 Release:        1%{?dist}
 Name:           cockpit-podman
 Summary:        Cockpit component for Podman containers
 License:        LGPLv2+
 URL:            https://github.com/cockpit-project/cockpit-podman
 
-Source0:        https://github.com/cockpit-project/cockpit-podman/releases/download/%{version}/cockpit-podman-%{version}.tar.gz
+Source0:        https://github.com/cockpit-project/cockpit-podman/releases/download/%{version}/cockpit-podman-%{version}.tar.xz
 BuildArch:      noarch
 BuildRequires:  libappstream-glib
 
@@ -33,6 +33,14 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Fri Sep 17 2021 Jindrich Novy <jnovy@redhat.com> - 35-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/35
+- Related: #2001445
+
+* Fri Sep 10 2021 Jindrich Novy <jnovy@redhat.com> - 34-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/34
+- Related: #2001445
+
 * Thu Aug 05 2021 Jindrich Novy <jnovy@redhat.com> - 33-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/33
 - Related: #1934415
