@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version: 29
+Version: 33
 Release:        1%{?dist}
 Name:           cockpit-podman
 Summary:        Cockpit component for Podman containers
@@ -33,6 +33,34 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Thu Aug 05 2021 Jindrich Novy <jnovy@redhat.com> - 33-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/33
+- Related: #1934415
+
+* Wed Jul 21 2021 Jindrich Novy <jnovy@redhat.com> - 32-2
+- attempt to fix gating tests - thanks for Matej Marusak
+- Related: #1934415
+
+* Mon Jul 05 2021 Jindrich Novy <jnovy@redhat.com> - 32-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/32
+- Related: #1934415
+
+* Wed May 26 2021 Jindrich Novy <jnovy@redhat.com> - 31-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/31
+- Related: #1934415
+
+* Mon Apr 26 2021 Jindrich Novy <jnovy@redhat.com> - 30-1
+- fix gating test failure for cockpit-podman
+- Related: #1934415
+
+* Thu Mar 11 2021 Jindrich Novy <jnovy@redhat.com> - 29-3
+- fix gating test failure for cockpit-podman
+- Related: #1934415
+
+* Thu Mar 04 2021 Jindrich Novy <jnovy@redhat.com> - 29-2
+- gating test fix - properly install browser
+- Related: #1934415
+
 * Mon Feb 22 2021 Jindrich Novy <jnovy@redhat.com> - 29-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/29
 - Related: #1883490
