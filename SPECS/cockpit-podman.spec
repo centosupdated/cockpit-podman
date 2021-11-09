@@ -1,13 +1,12 @@
 # This spec file has been automatically updated
-Version: 32
-Release:        2%{?dist}
+Version: 33
+Release:        1%{?dist}
 Name:           cockpit-podman
 Summary:        Cockpit component for Podman containers
 License:        LGPLv2+
 URL:            https://github.com/cockpit-project/cockpit-podman
 
 Source0:        https://github.com/cockpit-project/cockpit-podman/releases/download/%{version}/cockpit-podman-%{version}.tar.gz
-Patch0:         https://patch-diff.githubusercontent.com/raw/cockpit-project/cockpit-podman/pull/739.patch
 BuildArch:      noarch
 BuildRequires:  libappstream-glib
 
@@ -19,7 +18,6 @@ The Cockpit user interface for Podman containers.
 
 %prep
 %setup -q -n cockpit-podman
-%patch0 -p1
 
 %build
 # Nothing to build
@@ -35,33 +33,33 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
-* Tue Jul 27 2021 Jindrich Novy <jnovy@redhat.com> - 32-2
+* Thu Aug 05 2021 Jindrich Novy <jnovy@redhat.com> - 33-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/33
+- Related: #1934415
+
+* Wed Jul 21 2021 Jindrich Novy <jnovy@redhat.com> - 32-2
 - attempt to fix gating tests - thanks for Matej Marusak
-- Related: #1954702
+- Related: #1934415
 
 * Mon Jul 05 2021 Jindrich Novy <jnovy@redhat.com> - 32-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/32
-- Related: #1954702
+- Related: #1934415
 
-* Thu Jul 01 2021 Jindrich Novy <jnovy@redhat.com> - 31-1
+* Wed May 26 2021 Jindrich Novy <jnovy@redhat.com> - 31-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/31
-- Related: #1954702
+- Related: #1934415
 
-* Tue Jun 08 2021 Jindrich Novy <jnovy@redhat.com> - 29-2
-- bump version to preserve upgrade path from 3.0 stream
-- Related: #1954702
-
-* Thu May 13 2021 Jindrich Novy <jnovy@redhat.com> - 29-1
-- revert to the state of 3.0-8.4.0
-- Related: #1954702
-
-* Thu Apr 29 2021 Jindrich Novy <jnovy@redhat.com> - 30-1
+* Mon Apr 26 2021 Jindrich Novy <jnovy@redhat.com> - 30-1
 - fix gating test failure for cockpit-podman
-- Related: #1954702
+- Related: #1934415
 
-* Fri Mar 12 2021 Jindrich Novy <jnovy@redhat.com> - 29-2
+* Thu Mar 11 2021 Jindrich Novy <jnovy@redhat.com> - 29-3
 - fix gating test failure for cockpit-podman
-- Related: #1914884
+- Related: #1934415
+
+* Thu Mar 04 2021 Jindrich Novy <jnovy@redhat.com> - 29-2
+- gating test fix - properly install browser
+- Related: #1934415
 
 * Mon Feb 22 2021 Jindrich Novy <jnovy@redhat.com> - 29-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/29
