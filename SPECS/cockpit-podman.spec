@@ -39,9 +39,9 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
-* Fri Mar 12 2021 Jindrich Novy <jnovy@redhat.com> - 29-2
+* Thu Mar 11 2021 Jindrich Novy <jnovy@redhat.com> - 29-2
 - fix gating test failure for cockpit-podman
-- Related: #1914884
+- Related: #1934415
 
 * Mon Feb 22 2021 Jindrich Novy <jnovy@redhat.com> - 29-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/29
