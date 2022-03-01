@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version: 39
+Version: 42
 Release: 1%{?dist}
 #
 # Copyright (C) 2017-2020 Red Hat, Inc.
@@ -51,6 +51,18 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Thu Feb 17 2022 Jindrich Novy <jnovy@redhat.com> - 42-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/42
+- Related: #2000051
+
+* Thu Feb 03 2022 Jindrich Novy <jnovy@redhat.com> - 41-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/41
+- Related: #2000051
+
+* Mon Jan 24 2022 Jindrich Novy <jnovy@redhat.com> - 40-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/40
+- Related: #2000051
+
 * Wed Jan 05 2022 Jindrich Novy <jnovy@redhat.com> - 39-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/39
 - Related: #2000051
