@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version: 39
+Version: 43
 Release:        1%{?dist}
 #
 # Copyright (C) 2017-2020 Red Hat, Inc.
@@ -51,24 +51,48 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Wed Mar 02 2022 Jindrich Novy <jnovy@redhat.com> - 43-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/43
+- Related: #2017266
+
+* Thu Feb 17 2022 Jindrich Novy <jnovy@redhat.com> - 42-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/42
+- Related: #2001445
+
+* Thu Feb 03 2022 Jindrich Novy <jnovy@redhat.com> - 41-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/41
+- Related: #2001445
+
+* Mon Jan 24 2022 Jindrich Novy <jnovy@redhat.com> - 40-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/40
+- Related: #2001445
+
 * Wed Jan 05 2022 Jindrich Novy <jnovy@redhat.com> - 39-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/39
-- Related: #2021990
+- Related: #2001445
 
 * Fri Dec 10 2021 Jindrich Novy <jnovy@redhat.com> - 38-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/38
-- Related: #2021990
+- Related: #2001445
 
 * Fri Nov 26 2021 Jindrich Novy <jnovy@redhat.com> - 37-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/37
-- Related: #2021990
+- Related: #2001445
 
-* Fri Nov 12 2021 Jindrich Novy <jnovy@redhat.com> - 36-2
+* Thu Nov 11 2021 Jindrich Novy <jnovy@redhat.com> - 36-2
 - revert the ansible change to fix gating tests
 - Related: #2001445
 
 * Wed Nov 10 2021 Jindrich Novy <jnovy@redhat.com> - 36-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/36
+- Related: #2001445
+
+* Fri Sep 17 2021 Jindrich Novy <jnovy@redhat.com> - 35-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/35
+- Related: #2001445
+
+* Fri Sep 10 2021 Jindrich Novy <jnovy@redhat.com> - 34-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/34
 - Related: #2001445
 
 * Thu Aug 05 2021 Jindrich Novy <jnovy@redhat.com> - 33-1
