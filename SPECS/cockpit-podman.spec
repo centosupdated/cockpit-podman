@@ -1,6 +1,6 @@
 
 Name:           cockpit-podman
-Version: 52
+Version: 53
 Release:        1%{?dist}
 Summary:        Cockpit component for Podman containers
 License:        LGPLv2+
@@ -38,6 +38,10 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Thu Sep 15 2022 Jindrich Novy <jnovy@redhat.com> - 53-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/53
+- Related: #2062697
+
 * Wed Aug 24 2022 Jindrich Novy <jnovy@redhat.com> - 52-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/52
 - Related: #2061390
