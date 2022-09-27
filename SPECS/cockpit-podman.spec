@@ -1,24 +1,7 @@
-# This spec file has been automatically updated
-Version: 43
-Release: 1%{?dist}
-#
-# Copyright (C) 2017-2020 Red Hat, Inc.
-#
-# Cockpit is free software; you can redistribute it and/or modify it
-# under the terms of the GNU Lesser General Public License as published by
-# the Free Software Foundation; either version 2.1 of the License, or
-# (at your option) any later version.
-#
-# Cockpit is distributed in the hope that it will be useful, but
-# WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
-# Lesser General Public License for more details.
-#
-# You should have received a copy of the GNU Lesser General Public License
-# along with Cockpit; If not, see <http://www.gnu.org/licenses/>.
-#
 
 Name:           cockpit-podman
+Version: 52
+Release:        1%{?dist}
 Summary:        Cockpit component for Podman containers
 License:        LGPLv2+
 URL:            https://github.com/cockpit-project/cockpit-podman
@@ -27,6 +10,10 @@ Source0:        https://github.com/cockpit-project/%{name}/releases/download/%{v
 BuildArch:      noarch
 BuildRequires:  libappstream-glib
 BuildRequires:  make
+BuildRequires: gettext
+%if 0%{?rhel} && 0%{?rhel} <= 8
+BuildRequires: libappstream-glib-devel
+%endif
 
 Requires:       cockpit-bridge >= 138
 Requires:       podman >= 2.0.4
@@ -51,6 +38,46 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Tue Aug 23 2022 Jindrich Novy <jnovy@redhat.com> - 52-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/52
+- Related: #2061316
+
+* Tue Jul 26 2022 Jindrich Novy <jnovy@redhat.com> - 51.1-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/51.1
+- Related: #2061316
+
+* Mon Jun 27 2022 Jindrich Novy <jnovy@redhat.com> - 50-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/50
+- Related: #2061316
+
+* Thu Jun 09 2022 Jindrich Novy <jnovy@redhat.com> - 49.1-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/49.1
+- Related: #2061316
+
+* Wed May 25 2022 Jindrich Novy <jnovy@redhat.com> - 48-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/48
+- Related: #2061316
+
+* Fri Apr 29 2022 Jindrich Novy <jnovy@redhat.com> - 47-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/47
+- Related: #2061316
+
+* Wed Apr 13 2022 Jindrich Novy <jnovy@redhat.com> - 46-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/46
+- Related: #2061316
+
+* Wed Mar 30 2022 Jindrich Novy <jnovy@redhat.com> - 45-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/45
+- Related: #2061316
+
+* Fri Mar 25 2022 Jindrich Novy <jnovy@redhat.com> - 44-2
+- use spec file from the upstream source
+- Related: #2061316
+
+* Thu Mar 24 2022 Jindrich Novy <jnovy@redhat.com> - 44-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/44
+- Related: #2061316
+
 * Wed Mar 02 2022 Jindrich Novy <jnovy@redhat.com> - 43-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/43
 - Related: #2017345
