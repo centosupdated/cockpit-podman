@@ -1,6 +1,6 @@
 
 Name:           cockpit-podman
-Version: 53
+Version: 59
 Release:        1%{?dist}
 Summary:        Cockpit component for Podman containers
 License:        LGPLv2+
@@ -38,9 +38,33 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
-* Thu Sep 15 2022 Jindrich Novy <jnovy@redhat.com> - 53-1
+* Mon Jan 02 2023 Jindrich Novy <jnovy@redhat.com> - 59-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/59
+- Related: #2123641
+
+* Fri Dec 02 2022 Jindrich Novy <jnovy@redhat.com> - 58-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/58
+- Related: #2123641
+
+* Fri Nov 18 2022 Jindrich Novy <jnovy@redhat.com> - 57-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/57
+- Related: #2123641
+
+* Tue Nov 08 2022 Jindrich Novy <jnovy@redhat.com> - 56-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/56
+- Related: #2123641
+
+* Wed Oct 19 2022 Jindrich Novy <jnovy@redhat.com> - 55-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/55
+- Related: #2123641
+
+* Mon Sep 26 2022 Jindrich Novy <jnovy@redhat.com> - 54-1
+- update to https://github.com/cockpit-project/cockpit-podman/releases/tag/54
+- Related: #2123641
+
+* Wed Sep 07 2022 Jindrich Novy <jnovy@redhat.com> - 53-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/53
-- Related: #2062697
+- Related: #2123641
 
 * Wed Aug 24 2022 Jindrich Novy <jnovy@redhat.com> - 52-1
 - update to https://github.com/cockpit-project/cockpit-podman/releases/tag/52
